@@ -1,15 +1,18 @@
 import type { ComponentProps, FC } from "react";
 import {
+  Autocomplete,
   type Key,
   Label,
   ListBox,
-  Autocomplete,
-  SearchField,
-  Virtualizer,
   ListLayout,
+  SearchField,
   useFilter,
+  Virtualizer,
 } from "@heroui/react";
 import type { SelectOptionType } from "#/utils";
+import clsx from "clsx";
+import { useAtomValue } from "jotai";
+import { darkModeAtom } from "#/store";
 
 interface FilterAutocompleteProps {
   label?: string;
@@ -26,12 +29,14 @@ const FilterAutocomplete: FC<FilterAutocompleteProps> = ({
   onOptionChange,
   value,
 }) => {
+  const darkMode = useAtomValue(darkModeAtom);
   // 1. Initialize the built-in React Aria filter function
   const { contains } = useFilter({ sensitivity: "base" });
 
   return (
     <Autocomplete
       {...autocompleteProps}
+      className={clsx(autocompleteProps?.className, darkMode && "dark")}
       onChange={onOptionChange}
       value={value}
     >
@@ -44,11 +49,13 @@ const FilterAutocomplete: FC<FilterAutocompleteProps> = ({
         <Autocomplete.Indicator />
       </Autocomplete.Trigger>
 
-      <Autocomplete.Popover className={"w-[90%] md:w-[45%] lg:w-[25%]"}>
+      <Autocomplete.Popover
+        className={clsx("w-[90%] md:w-[45%] lg:w-[25%]", darkMode && "dark")}
+      >
         {/* 3. The Filter wrapper connects the SearchField to the ListBox */}
         <Autocomplete.Filter filter={contains}>
           {/* 4. The Search Input Field */}
-          <SearchField>
+          <SearchField className={clsx(darkMode && "dark")}>
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search..." />
@@ -62,7 +69,13 @@ const FilterAutocomplete: FC<FilterAutocompleteProps> = ({
               rowHeight: 40,
             }}
           >
-            <ListBox items={options} className="h-100 w-full overflow-y-auto">
+            <ListBox
+              items={options}
+              className={clsx(
+                "h-100 w-full overflow-y-auto",
+                darkMode && "dark text-white",
+              )}
+            >
               {(option) => (
                 <ListBox.Item
                   key={option.id}

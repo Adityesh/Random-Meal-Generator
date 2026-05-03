@@ -1,5 +1,8 @@
 import type { FC } from "react";
 import { Button } from "@heroui/react";
+import { useAtomValue } from "jotai";
+import { darkModeAtom } from "#/store";
+import clsx from "clsx";
 
 interface LetterFilterProps {
   value: string;
@@ -36,9 +39,12 @@ const letters = [
 ];
 
 const LetterFilter: FC<LetterFilterProps> = ({ value, onLetterSelect }) => {
+  const darkMode = useAtomValue(darkModeAtom);
   return (
     <div className={"flex flex-col items-center"}>
-      <p className={"mb-2"}>Filter By First Letter</p>
+      <p className={clsx("mb-2", darkMode && "text-white")}>
+        Filter By First Letter
+      </p>
       <div
         className={
           "grid grid-cols-7 sm:grid-cols-15 md:grid-cols-18 lg:grid-cols-26  gap-2"
@@ -50,7 +56,8 @@ const LetterFilter: FC<LetterFilterProps> = ({ value, onLetterSelect }) => {
               isIconOnly
               key={index}
               onPress={() => onLetterSelect(letter)}
-              variant={letter === value ? "outline" : undefined}
+              variant={letter === value ? undefined : "outline"}
+              className={clsx(darkMode && "border-white text-white")}
             >
               {letter}
             </Button>

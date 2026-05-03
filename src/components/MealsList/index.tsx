@@ -11,7 +11,7 @@ const MealsList: FC<MealsListProps> = ({ meals }) => {
     <>
       <div
         className={
-          "grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7 gap-8 mx-10 sm:mx-4 mb-10"
+          "grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8 mx-10 sm:mx-4 pb-10"
         }
       >
         {meals &&

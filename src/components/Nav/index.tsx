@@ -9,6 +9,9 @@ import {
 } from "@tanstack/react-router";
 import { queryClient } from "#/api/queryClient.ts";
 import { useIsFetching } from "@tanstack/react-query";
+import clsx from "clsx";
+import { useAtom } from "jotai";
+import { darkModeAtom } from "#/store";
 
 const Nav = () => {
   const isLoading = useRouterState({ select: (s) => s.status === "pending" });
@@ -16,11 +19,9 @@ const Nav = () => {
 
   const loading = isLoading || isFetching > 0;
 
-  console.log({ isLoading, isFetching, loading });
-
   const { mealId } = useParams({ strict: false });
   const navigate = useNavigate();
-  // const [darkMode] = useAtom(darkModeAtom);
+  const [darkMode] = useAtom(darkModeAtom);
 
   const onRandomBtnClick = async () => {
     if (mealId !== undefined && mealId === "random") {
@@ -33,13 +34,15 @@ const Nav = () => {
   return (
     <>
       <Surface
-        variant="secondary"
-        className={"flex items-center justify-between w-full px-2 py-4"}
+        className={clsx(
+          "flex items-center justify-between w-full px-2 py-4 sticky top-0 left-0 right-0 z-200",
+          darkMode && "dark",
+        )}
       >
         <Link to="/">
           <div className={"flex items-center"}>
             <img src={"/logo48.png"} alt="logo" className={"mr-4"} />
-            <p>Meal Generator</p>
+            <p className={clsx(darkMode && "text-white")}>Meal Generator</p>
           </div>
         </Link>
         <div className={"flex items-center"}>
@@ -62,7 +65,10 @@ const Nav = () => {
       <ProgressBar
         isIndeterminate
         aria-label="Loading"
-        className={`mb-8 w-full ${loading ? "opacity-100" : "opacity-0"}`}
+        className={clsx(
+          `mb-8 w-full ${loading ? "opacity-100" : "opacity-0"}`,
+          darkMode && "dark",
+        )}
       >
         <ProgressBar.Track>
           <ProgressBar.Fill />

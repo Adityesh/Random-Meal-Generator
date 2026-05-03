@@ -1,9 +1,10 @@
-import type { FC } from "react";
+import { type FC, useEffect } from "react";
 import type { AREA, CATEGORY, INGREDIENT } from "#/api/types.ts";
 import FilterSelect from "#/components/FilterSelect";
 import { Button, type Key, Label, SearchField } from "@heroui/react";
-import { useAtom, useSetAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
+  darkModeAtom,
   defaultSearchFiltersValue,
   mealFilterTypeAtom,
   searchFiltersAtom,
@@ -13,7 +14,8 @@ import { convertAtomFilterToSearchFilter, getSelectOptions } from "#/utils";
 import FilterAutocomplete from "#/components/FilterAutocomplete";
 import type { MealFilterType } from "#/api/mealDb.ts";
 import LetterFilter from "#/components/LetterFilter";
-import { BroomMotion } from "@gravity-ui/icons";
+import useDebounce from "#/hooks/useDebounce.ts";
+import clsx from "clsx";
 
 interface SearchFiltersProps {
   categories: CATEGORY[] | undefined;
@@ -28,7 +30,9 @@ const SearchFilters: FC<SearchFiltersProps> = ({
   ingredients = [],
   onFilterChange,
 }) => {
+  const darkMode = useAtomValue(darkModeAtom);
   const [searchFilters, setSearchFilters] = useAtom(searchFiltersAtom);
+  const debouncedSearch = useDebounce(searchFilters.search);
   const setMealFilterType = useSetAtom(mealFilterTypeAtom);
   const areaOptions = getSelectOptions<AREA>(areas, "strArea", "strArea");
   const categoryOptions = getSelectOptions<CATEGORY>(
@@ -42,6 +46,17 @@ const SearchFilters: FC<SearchFiltersProps> = ({
     "strIngredient",
     "strIngredient",
   );
+
+  useEffect(() => {
+    if (debouncedSearch) {
+      onFilterChange(
+        convertAtomFilterToSearchFilter(
+          "search",
+          debouncedSearch.length === 0 ? null : debouncedSearch,
+        ),
+      );
+    }
+  }, [debouncedSearch]);
 
   const handleSearchFilterChange = (
     value: string | Key | Key[] | null,
@@ -57,6 +72,8 @@ const SearchFilters: FC<SearchFiltersProps> = ({
       ...defaultSearchFiltersValue,
       [type]: value,
     });
+    // debounced search, filter change triggers api call
+    if (type === "search") return;
     onFilterChange(convertAtomFilterToSearchFilter(type, value));
   };
 
@@ -70,6 +87,7 @@ const SearchFilters: FC<SearchFiltersProps> = ({
         <SearchField
           name="search"
           value={searchFilters.search}
+          className={clsx(darkMode && "dark")}
           onChange={(value) => handleSearchFilterChange(value, "search")}
         >
           <Label>Search</Label>
@@ -110,11 +128,11 @@ const SearchFilters: FC<SearchFiltersProps> = ({
           }
         />
         <Button
-          variant="danger"
-          className={"my-4"}
+          variant={darkMode ? "outline" : "ghost"}
+          className={clsx("my-4", darkMode && "border-white text-white")}
           onPress={() => handleSearchFilterChange(null, "search", true)}
         >
-          Reset Filters <BroomMotion />
+          Reset Filters
         </Button>
       </div>
     </>

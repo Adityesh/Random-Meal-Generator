@@ -3,11 +3,14 @@ import {
   type Key,
   Label,
   ListBox,
+  ListLayout,
   Select,
   Virtualizer,
-  ListLayout,
 } from "@heroui/react";
 import type { SelectOptionType } from "#/utils";
+import { useAtomValue } from "jotai";
+import { darkModeAtom } from "#/store";
+import clsx from "clsx";
 
 interface FilterSelectProps {
   label?: string;
@@ -24,8 +27,15 @@ const FilterSelect: FC<FilterSelectProps> = ({
   onOptionChange,
   value,
 }) => {
+  const darkMode = useAtomValue(darkModeAtom);
+  console.log(darkMode);
   return (
-    <Select {...selectProps} onChange={onOptionChange} value={value}>
+    <Select
+      {...selectProps}
+      className={clsx(selectProps?.className, darkMode && "dark")}
+      onChange={onOptionChange}
+      value={value}
+    >
       {label && <Label>{label}</Label>}
 
       <Select.Trigger>
@@ -33,7 +43,7 @@ const FilterSelect: FC<FilterSelectProps> = ({
         <Select.Indicator />
       </Select.Trigger>
 
-      <Select.Popover className={"w-42"}>
+      <Select.Popover className={clsx("w-42", darkMode && "dark")}>
         {/* 1. Wrap the ListBox in the new Virtualizer component */}
         <Virtualizer
           layout={ListLayout}
@@ -44,7 +54,13 @@ const FilterSelect: FC<FilterSelectProps> = ({
           }}
         >
           {/* 4. Pass options to the 'items' prop of ListBox */}
-          <ListBox items={options} className="h-100 w-full overflow-y-auto">
+          <ListBox
+            items={options}
+            className={clsx(
+              "h-100 w-full overflow-y-auto",
+              darkMode && "dark text-white",
+            )}
+          >
             {/* 5. Use the render function pattern for the items */}
             {(option) => (
               <ListBox.Item

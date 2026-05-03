@@ -30,7 +30,7 @@ const NavigateToTop = () => {
       isIconOnly
       size={"lg"}
       onPress={navigateToTop}
-      className={`sticky z-200 right-5 bottom-5 float-right transition-opacity bg-green-500 ${!isAtTop ? "opacity-100" : "opacity-1"} duration-250`}
+      className={`fixed z-200 right-5 bottom-5 float-right transition-opacity bg-green-500 ${!isAtTop ? "opacity-100" : "opacity-1"} duration-250`}
     >
       <TriangleUpFill />
     </Button>

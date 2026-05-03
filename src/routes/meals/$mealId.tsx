@@ -11,6 +11,9 @@ import { Fragment, useMemo } from "react";
 import YoutubeEmbed from "#/components/YoutubeEmbed";
 import { LocationArrowFill, ShoppingBasket } from "@gravity-ui/icons";
 import ImageSkeleton from "#/components/ImageSkeleton";
+import clsx from "clsx";
+import { useAtomValue } from "jotai";
+import { darkModeAtom } from "#/store";
 
 export const Route = createFileRoute("/meals/$mealId")({
   component: RouteComponent,
@@ -25,6 +28,7 @@ export const Route = createFileRoute("/meals/$mealId")({
 });
 
 function RouteComponent() {
+  const darkMode = useAtomValue(darkModeAtom);
   const { mealId } = Route.useParams();
   const isRandomMeal = mealId === "random";
   const options = isRandomMeal
@@ -36,9 +40,10 @@ function RouteComponent() {
 
   return (
     <div
-      className={
-        "flex items-center justify-center flex-col w-full lg:w-[75%] mx-auto"
-      }
+      className={clsx(
+        "flex items-center justify-center flex-col w-full lg:w-[75%] mx-auto",
+        darkMode && "text-white",
+      )}
     >
       <div className={"mb-8 w-full"}>
         <div
@@ -63,7 +68,7 @@ function RouteComponent() {
         </div>
       </div>
       <Surface
-        variant={"secondary"}
+        variant={"default"}
         className={"mb-8 w-[90%] xl:w-[50%] p-4 rounded-md"}
       >
         <p
@@ -86,7 +91,7 @@ function RouteComponent() {
         </ol>
       </Surface>
       <Surface
-        variant={"secondary"}
+        variant={"default"}
         className={"mb-8 w-[90%] xl:w-[50%] p-4 rounded-md"}
       >
         <p
