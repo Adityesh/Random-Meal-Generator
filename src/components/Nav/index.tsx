@@ -52,6 +52,7 @@ const Nav = () => {
               variant="primary"
               className={"mr-4"}
               onPress={onRandomBtnClick}
+              aria-label={"Random meal"}
             >
               <ArrowsRotateRight />
             </Button>

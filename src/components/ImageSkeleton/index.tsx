@@ -1,6 +1,7 @@
 import { type ComponentProps, type FC, useState } from "react";
 import { Skeleton } from "@heroui/react";
 import clsx from "clsx";
+import { getCachedImageUrl } from "#/utils";
 
 interface ImageSkeletonProps {
   imgUrl: string;
@@ -41,7 +42,8 @@ const ImageSkeleton: FC<ImageSkeletonProps> = ({
           imgProps?.className,
           widthClassName,
         )}
-        src={imgUrl}
+        src={getCachedImageUrl(imgUrl)}
+        fetchPriority={"high"}
         style={{
           opacity: loaded && !error ? 1 : 0,
           transition: "opacity 0.3s ease-in-out",

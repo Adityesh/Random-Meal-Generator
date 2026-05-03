@@ -75,3 +75,14 @@ export function convertAtomFilterToSearchFilter(
   }
   return mealType;
 }
+
+export const getCachedImageUrl = (originalUrl: string, width?: number) => {
+  if (!originalUrl) return "";
+  const encodedUrl = encodeURIComponent(originalUrl);
+  let proxyUrl = `https://wsrv.nl/?url=${encodedUrl}&output=webp`;
+
+  if (width) {
+    proxyUrl += `&w=${width}`;
+  }
+  return proxyUrl;
+};
