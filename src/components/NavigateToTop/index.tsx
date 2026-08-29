@@ -1,4 +1,4 @@
-import { Button } from "@heroui/react";
+import { Button } from "@heroui/react/button";
 import { TriangleUpFill } from "@gravity-ui/icons";
 import { useEffect, useState } from "react";
 
@@ -29,10 +29,16 @@ const NavigateToTop = () => {
     <Button
       isIconOnly
       size={"lg"}
+      variant={"primary"}
+      aria-label="Scroll to top"
       onPress={navigateToTop}
-      className={`fixed z-200 right-5 bottom-5 float-right transition-opacity bg-green-500 ${!isAtTop ? "opacity-100" : "opacity-1"} duration-250`}
+      className={`fixed z-50 right-6 bottom-6 shadow-xl transition-all duration-300 ${
+        !isAtTop
+          ? "opacity-100 pointer-events-auto translate-y-0 scale-100"
+          : "opacity-0 pointer-events-none translate-y-4 scale-90"
+      }`}
     >
-      <TriangleUpFill />
+      <TriangleUpFill className="w-5 h-5" />
     </Button>
   );
 };

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryClient } from "#/api/queryClient.ts";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import {
   getAllAreasQueryOptions,
   getAllCategoriesQueryOptions,
@@ -17,12 +17,13 @@ import { mealFilterTypeAtom } from "#/store";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    return await Promise.all([
-      queryClient.ensureQueryData(getAllAreasQueryOptions()),
-      queryClient.ensureQueryData(getAllCategoriesQueryOptions()),
-      queryClient.ensureQueryData(getAllIngredientsQueryOptions()),
-      queryClient.ensureQueryData(getMealSearchQueryOptions("")),
-    ]);
+    // Prefetch filter dropdown data in background without blocking initial paint
+    queryClient.prefetchQuery(getAllAreasQueryOptions());
+    queryClient.prefetchQuery(getAllCategoriesQueryOptions());
+    queryClient.prefetchQuery(getAllIngredientsQueryOptions());
+
+    // Only ensure primary meals are loaded for instant First Contentful Paint
+    return await queryClient.ensureQueryData(getMealSearchQueryOptions(""));
   },
   component: App,
 });
@@ -30,11 +31,9 @@ export const Route = createFileRoute("/")({
 function App() {
   const [mealFilterType, setMealFilterType] = useAtom(mealFilterTypeAtom);
 
-  const { data: areas } = useSuspenseQuery(getAllAreasQueryOptions());
-  const { data: categories } = useSuspenseQuery(getAllCategoriesQueryOptions());
-  const { data: ingredients } = useSuspenseQuery(
-    getAllIngredientsQueryOptions(),
-  );
+  const { data: areas } = useQuery(getAllAreasQueryOptions());
+  const { data: categories } = useQuery(getAllCategoriesQueryOptions());
+  const { data: ingredients } = useQuery(getAllIngredientsQueryOptions());
   const { data: meals } = useSuspenseQuery(getMealSearchQueryOptions(""));
   const { data: filteredMeals } = useGetMealByFilter(mealFilterType, {
     enabled: mealFilterType !== null,

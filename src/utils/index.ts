@@ -1,6 +1,6 @@
 import type { MEAL_RESPONSE } from "#/api/types.ts";
 import type { SearchFiltersAtomType } from "#/store";
-import type { Key } from "@heroui/react";
+import type { Key } from "@heroui/react/rac";
 import { FILTER_TYPE, type MealFilterType } from "#/api/mealDb.ts";
 
 type MealIngredient = {
@@ -78,8 +78,9 @@ export function convertAtomFilterToSearchFilter(
 
 export const getCachedImageUrl = (originalUrl: string, width?: number) => {
   if (!originalUrl) return "";
-  const encodedUrl = encodeURIComponent(originalUrl);
-  let proxyUrl = `https://wsrv.nl/?url=${encodedUrl}&output=webp`;
+  const cleanUrl = originalUrl.replace(/\/(preview|medium)$/, "");
+  const encodedUrl = encodeURIComponent(cleanUrl);
+  let proxyUrl = `https://wsrv.nl/?url=${encodedUrl}&output=webp&q=75`;
 
   if (width) {
     proxyUrl += `&w=${width}`;

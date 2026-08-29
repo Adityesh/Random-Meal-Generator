@@ -1,12 +1,8 @@
 import type { ComponentProps, FC } from "react";
-import {
-  type Key,
-  Label,
-  ListBox,
-  ListLayout,
-  Select,
-  Virtualizer,
-} from "@heroui/react";
+import { Select } from "@heroui/react/select";
+import { Label } from "@heroui/react/label";
+import { ListBox } from "@heroui/react/list-box";
+import { Virtualizer, ListLayout, type Key } from "@heroui/react/rac";
 import type { SelectOptionType } from "#/utils";
 import { useAtomValue } from "jotai";
 import { darkModeAtom } from "#/store";
@@ -28,7 +24,6 @@ const FilterSelect: FC<FilterSelectProps> = ({
   value,
 }) => {
   const darkMode = useAtomValue(darkModeAtom);
-  console.log(darkMode);
   return (
     <Select
       {...selectProps}
@@ -38,12 +33,12 @@ const FilterSelect: FC<FilterSelectProps> = ({
     >
       {label && <Label>{label}</Label>}
 
-      <Select.Trigger>
+      <Select.Trigger aria-label={label || "Filter select"}>
         <Select.Value />
         <Select.Indicator />
       </Select.Trigger>
 
-      <Select.Popover className={clsx("w-42", darkMode && "dark")}>
+      <Select.Popover className={clsx("w-(--trigger-width) min-w-48 max-w-sm", darkMode && "dark")}>
         {/* 1. Wrap the ListBox in the new Virtualizer component */}
         <Virtualizer
           layout={ListLayout}

@@ -1,6 +1,6 @@
 import { atomWithStorage } from "jotai/utils";
 import { atom } from "jotai";
-import type { Key } from "@heroui/react";
+import type { Key } from "@heroui/react/rac";
 import type { MealFilterType } from "#/api/mealDb.ts";
 
 export const darkModeAtom = atomWithStorage("darkMode", false);

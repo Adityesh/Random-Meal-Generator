@@ -22,7 +22,14 @@ const YoutubeEmbed: FC<YoutubeEmbedProps> = ({ url, ...props }) => {
 
   if (!url || !embedUrl) return null;
 
-  return <iframe src={embedUrl} {...props}></iframe>;
+  return (
+    <iframe
+      src={embedUrl}
+      title={props.title || "Recipe video tutorial"}
+      loading="lazy"
+      {...props}
+    ></iframe>
+  );
 };
 
 export default YoutubeEmbed;

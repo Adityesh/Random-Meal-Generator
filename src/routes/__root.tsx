@@ -16,7 +16,9 @@ function RootComponent() {
   return (
     <div className={clsx("min-h-screen bg-background", darkMode && "dark")}>
       <Nav />
-      <Outlet />
+      <main id="main-content" className="w-full">
+        <Outlet />
+      </main>
       <NavigateToTop />
     </div>
   );

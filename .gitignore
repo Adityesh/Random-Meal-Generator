@@ -11,3 +11,8 @@ dist-ssr
 .vinxi
 __unconfig*
 todos.json
+chrome
+*.report.html
+*.report.json
+lighthouse-report*
+.idea

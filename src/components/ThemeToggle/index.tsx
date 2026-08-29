@@ -1,12 +1,17 @@
 import { darkModeAtom } from "#/store";
 import { useAtom } from "jotai";
-import { Switch } from "@heroui/react";
+import { Switch } from "@heroui/react/switch";
 import { Moon, Sun } from "@gravity-ui/icons";
 
 export default function ThemeToggle() {
   const [darkMode, setDarkMode] = useAtom(darkModeAtom);
   return (
-    <Switch isSelected={darkMode} onChange={setDarkMode} size="lg">
+    <Switch
+      aria-label="Toggle dark mode"
+      isSelected={darkMode}
+      onChange={setDarkMode}
+      size="lg"
+    >
       {({ isSelected }) => (
         <>
           <Switch.Control>

@@ -1,7 +1,10 @@
-import { type FC, useEffect } from "react";
+import { type FC, useEffect, useMemo } from "react";
 import type { AREA, CATEGORY, INGREDIENT } from "#/api/types.ts";
 import FilterSelect from "#/components/FilterSelect";
-import { Button, type Key, Label, SearchField } from "@heroui/react";
+import { Button } from "@heroui/react/button";
+import { Label } from "@heroui/react/label";
+import { SearchField } from "@heroui/react/search-field";
+import type { Key } from "@heroui/react/rac";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
   darkModeAtom,
@@ -34,17 +37,18 @@ const SearchFilters: FC<SearchFiltersProps> = ({
   const [searchFilters, setSearchFilters] = useAtom(searchFiltersAtom);
   const debouncedSearch = useDebounce(searchFilters.search);
   const setMealFilterType = useSetAtom(mealFilterTypeAtom);
-  const areaOptions = getSelectOptions<AREA>(areas, "strArea", "strArea");
-  const categoryOptions = getSelectOptions<CATEGORY>(
-    categories,
-    "strCategory",
-    "strCategory",
-  );
 
-  const ingredientOptions = getSelectOptions<INGREDIENT>(
-    ingredients,
-    "strIngredient",
-    "strIngredient",
+  const areaOptions = useMemo(
+    () => getSelectOptions<AREA>(areas, "strArea", "strArea"),
+    [areas],
+  );
+  const categoryOptions = useMemo(
+    () => getSelectOptions<CATEGORY>(categories, "strCategory", "strCategory"),
+    [categories],
+  );
+  const ingredientOptions = useMemo(
+    () => getSelectOptions<INGREDIENT>(ingredients, "strIngredient", "strIngredient"),
+    [ingredients],
   );
 
   useEffect(() => {
@@ -81,11 +85,12 @@ const SearchFilters: FC<SearchFiltersProps> = ({
     <>
       <div
         className={
-          "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8 px-4"
+          "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 px-4 sm:px-8 max-w-7xl mx-auto"
         }
       >
         <SearchField
           name="search"
+          aria-label="Search recipes"
           value={searchFilters.search}
           className={clsx(darkMode && "dark")}
           onChange={(value) => handleSearchFilterChange(value, "search")}
@@ -93,8 +98,8 @@ const SearchFilters: FC<SearchFiltersProps> = ({
           <Label>Search</Label>
           <SearchField.Group>
             <SearchField.SearchIcon />
-            <SearchField.Input />
-            <SearchField.ClearButton />
+            <SearchField.Input placeholder="Search recipes..." aria-label="Search recipes by name" />
+            <SearchField.ClearButton aria-label="Clear recipe search" />
           </SearchField.Group>
         </SearchField>
         <FilterSelect
@@ -129,7 +134,7 @@ const SearchFilters: FC<SearchFiltersProps> = ({
         />
         <Button
           variant={darkMode ? "outline" : "ghost"}
-          className={clsx("my-4", darkMode && "border-white text-white")}
+          className={clsx("my-5 font-medium", darkMode && "border-white/30 text-white hover:bg-white/10")}
           onPress={() => handleSearchFilterChange(null, "search", true)}
         >
           Reset Filters

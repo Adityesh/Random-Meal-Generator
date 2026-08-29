@@ -1,5 +1,8 @@
 import ThemeToggle from "#/components/ThemeToggle";
-import { Button, ProgressBar, Surface, Tooltip } from "@heroui/react";
+import { Button } from "@heroui/react/button";
+import { ProgressBar } from "@heroui/react/progress-bar";
+import { Surface } from "@heroui/react/surface";
+import { Tooltip } from "@heroui/react/tooltip";
 import { ArrowsRotateRight } from "@gravity-ui/icons";
 import {
   Link,
@@ -32,25 +35,31 @@ const Nav = () => {
   };
 
   return (
-    <>
+    <header className="sticky top-0 left-0 right-0 z-50 mb-8 bg-background/80 backdrop-blur-md">
       <Surface
         className={clsx(
-          "flex items-center justify-between w-full px-2 py-4 sticky top-0 left-0 right-0 z-200",
+          "flex items-center justify-between w-full px-4 sm:px-8 py-3.5 shadow-sm",
           darkMode && "dark",
         )}
       >
-        <Link to="/">
-          <div className={"flex items-center"}>
-            <img src={"/logo48.png"} alt="logo" className={"mr-4"} />
-            <p className={clsx(darkMode && "text-white")}>Meal Generator</p>
-          </div>
+        <Link to="/" className="flex items-center group">
+          <img
+            src="/logo48.png"
+            srcSet="/logo48.png 1x, /logo192.png 2x"
+            alt="Meal Generator Logo"
+            width={36}
+            height={36}
+            className="w-9 h-9 mr-3 group-hover:scale-105 transition-transform"
+          />
+          <span className={clsx("font-bold text-lg tracking-tight", darkMode ? "text-white" : "text-neutral-900")}>
+            Meal Generator
+          </span>
         </Link>
-        <div className={"flex items-center"}>
+        <div className={"flex items-center gap-3"}>
           <Tooltip delay={0}>
             <Button
               isIconOnly
               variant="primary"
-              className={"mr-4"}
               onPress={onRandomBtnClick}
               aria-label={"Random meal"}
             >
@@ -63,19 +72,18 @@ const Nav = () => {
           <ThemeToggle />
         </div>
       </Surface>
-      <ProgressBar
-        isIndeterminate
-        aria-label="Loading"
-        className={clsx(
-          `mb-8 w-full ${loading ? "opacity-100" : "opacity-0"}`,
-          darkMode && "dark",
-        )}
-      >
-        <ProgressBar.Track>
-          <ProgressBar.Fill />
-        </ProgressBar.Track>
-      </ProgressBar>
-    </>
+      <div className={clsx("w-full h-1 overflow-hidden transition-opacity duration-200", loading ? "opacity-100" : "opacity-0 pointer-events-none")}>
+        <ProgressBar
+          isIndeterminate
+          aria-label="Loading"
+          className={clsx("w-full h-1", darkMode && "dark")}
+        >
+          <ProgressBar.Track className="h-1">
+            <ProgressBar.Fill className="h-1" />
+          </ProgressBar.Track>
+        </ProgressBar>
+      </div>
+    </header>
   );
 };
 
